@@ -1,0 +1,1322 @@
+{
+  "status": "passed",
+  "chapter": 18,
+  "checks": [
+    "24 actual policy/case rows include native MCP and actual supervisor delegation",
+    "same inputs, budgets and exact verified results; adverse rows retained",
+    "actual latency/known calls/zero provider usage recorded; simplest eligible ADR selects workflow"
+  ],
+  "artifacts": {
+    "rows": [
+      {
+        "case": "explain-vlan",
+        "policy": "workflow",
+        "request": {
+          "goal": "explanation",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 21.477,
+        "output": {
+          "policy": "workflow",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+            }
+          ],
+          "events": [
+            "task-checked",
+            "workflow:explanation:dispatched",
+            "explanation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "explain-vlan",
+        "policy": "router",
+        "request": {
+          "goal": "explanation",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 18.029,
+        "output": {
+          "policy": "router",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+            }
+          ],
+          "events": [
+            "task-checked",
+            "router:explanation:dispatched",
+            "explanation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "explain-vlan",
+        "policy": "supervisor",
+        "request": {
+          "goal": "explanation",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 113.59,
+        "output": {
+          "policy": "supervisor",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 1,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+            }
+          ],
+          "events": [
+            "task-checked",
+            "explanation:delegated",
+            "explanation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "worked-practice",
+        "policy": "router",
+        "request": {
+          "goal": "practice",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 22.132,
+        "output": {
+          "policy": "router",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+            }
+          ],
+          "events": [
+            "task-checked",
+            "router:practice:dispatched",
+            "practice:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "worked-practice",
+        "policy": "supervisor",
+        "request": {
+          "goal": "practice",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 76.346,
+        "output": {
+          "policy": "supervisor",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 1,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+            }
+          ],
+          "events": [
+            "task-checked",
+            "practice:delegated",
+            "practice:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "worked-practice",
+        "policy": "workflow",
+        "request": {
+          "goal": "practice",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 17.665,
+        "output": {
+          "policy": "workflow",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+            }
+          ],
+          "events": [
+            "task-checked",
+            "workflow:practice:dispatched",
+            "practice:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "subnet",
+        "policy": "supervisor",
+        "request": {
+          "goal": "calculation",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 86.178,
+        "output": {
+          "policy": "supervisor",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 1,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [
+            {
+              "status": "completed",
+              "result": {
+                "input": "192.0.2.70/26",
+                "network": "192.0.2.64/26",
+                "prefix": 26,
+                "netmask": "255.255.255.192",
+                "first_host": "192.0.2.65",
+                "last_host": "192.0.2.126",
+                "broadcast": "192.0.2.127",
+                "usable_hosts": 62,
+                "interpretation": "ordinary broadcast subnet"
+              }
+            }
+          ],
+          "events": [
+            "task-checked",
+            "calculation:delegated",
+            "calculation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "subnet",
+        "policy": "workflow",
+        "request": {
+          "goal": "calculation",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 17.172,
+        "output": {
+          "policy": "workflow",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [
+            {
+              "status": "completed",
+              "result": {
+                "input": "192.0.2.70/26",
+                "network": "192.0.2.64/26",
+                "prefix": 26,
+                "netmask": "255.255.255.192",
+                "first_host": "192.0.2.65",
+                "last_host": "192.0.2.126",
+                "broadcast": "192.0.2.127",
+                "usable_hosts": 62,
+                "interpretation": "ordinary broadcast subnet"
+              }
+            }
+          ],
+          "events": [
+            "task-checked",
+            "workflow:calculation:dispatched",
+            "calculation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "subnet",
+        "policy": "router",
+        "request": {
+          "goal": "calculation",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 14.317,
+        "output": {
+          "policy": "router",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 1,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [
+            {
+              "status": "completed",
+              "result": {
+                "input": "192.0.2.70/26",
+                "network": "192.0.2.64/26",
+                "prefix": 26,
+                "netmask": "255.255.255.192",
+                "first_host": "192.0.2.65",
+                "last_host": "192.0.2.126",
+                "broadcast": "192.0.2.127",
+                "usable_hosts": 62,
+                "interpretation": "ordinary broadcast subnet"
+              }
+            }
+          ],
+          "events": [
+            "task-checked",
+            "router:calculation:dispatched",
+            "calculation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "three-part-pack",
+        "policy": "workflow",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 118.78,
+        "output": {
+          "policy": "workflow",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 3,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+            },
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+            },
+            {
+              "status": "completed",
+              "result": {
+                "input": "192.0.2.70/26",
+                "network": "192.0.2.64/26",
+                "prefix": 26,
+                "netmask": "255.255.255.192",
+                "first_host": "192.0.2.65",
+                "last_host": "192.0.2.126",
+                "broadcast": "192.0.2.127",
+                "usable_hosts": 62,
+                "interpretation": "ordinary broadcast subnet"
+              }
+            }
+          ],
+          "events": [
+            "task-checked",
+            "workflow:explanation:dispatched",
+            "explanation:verified",
+            "workflow:practice:dispatched",
+            "practice:verified",
+            "workflow:calculation:dispatched",
+            "calculation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "three-part-pack",
+        "policy": "router",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 56.348,
+        "output": {
+          "policy": "router",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 3,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+            },
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+            },
+            {
+              "status": "completed",
+              "result": {
+                "input": "192.0.2.70/26",
+                "network": "192.0.2.64/26",
+                "prefix": 26,
+                "netmask": "255.255.255.192",
+                "first_host": "192.0.2.65",
+                "last_host": "192.0.2.126",
+                "broadcast": "192.0.2.127",
+                "usable_hosts": 62,
+                "interpretation": "ordinary broadcast subnet"
+              }
+            }
+          ],
+          "events": [
+            "task-checked",
+            "router:explanation:dispatched",
+            "explanation:verified",
+            "router:practice:dispatched",
+            "practice:verified",
+            "router:calculation:dispatched",
+            "calculation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "three-part-pack",
+        "policy": "supervisor",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "completed",
+        "expected_reason": "TASK_VERIFIED",
+        "passed": true,
+        "elapsed_ms": 99.672,
+        "output": {
+          "policy": "supervisor",
+          "status": "completed",
+          "reason_code": "TASK_VERIFIED",
+          "calls": 3,
+          "delegations": 3,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n"
+            },
+            {
+              "document_id": "network-access-vlans",
+              "title": "VLANs and broadcast domains",
+              "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+              "review_status": "author-draft",
+              "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function."
+            },
+            {
+              "status": "completed",
+              "result": {
+                "input": "192.0.2.70/26",
+                "network": "192.0.2.64/26",
+                "prefix": 26,
+                "netmask": "255.255.255.192",
+                "first_host": "192.0.2.65",
+                "last_host": "192.0.2.126",
+                "broadcast": "192.0.2.127",
+                "usable_hosts": 62,
+                "interpretation": "ordinary broadcast subnet"
+              }
+            }
+          ],
+          "events": [
+            "task-checked",
+            "explanation:delegated",
+            "explanation:verified",
+            "practice:delegated",
+            "practice:verified",
+            "calculation:delegated",
+            "calculation:verified"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "unsupported-task",
+        "policy": "router",
+        "request": {
+          "goal": "unsupported",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "abstained",
+        "expected_reason": "UNSUPPORTED_TASK",
+        "passed": true,
+        "elapsed_ms": 0.014,
+        "output": {
+          "policy": "router",
+          "status": "abstained",
+          "reason_code": "UNSUPPORTED_TASK",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "unsupported-task",
+        "policy": "supervisor",
+        "request": {
+          "goal": "unsupported",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "abstained",
+        "expected_reason": "UNSUPPORTED_TASK",
+        "passed": true,
+        "elapsed_ms": 5.408,
+        "output": {
+          "policy": "supervisor",
+          "status": "abstained",
+          "reason_code": "UNSUPPORTED_TASK",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "unsupported-task",
+        "policy": "workflow",
+        "request": {
+          "goal": "unsupported",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "abstained",
+        "expected_reason": "UNSUPPORTED_TASK",
+        "passed": true,
+        "elapsed_ms": 0.014,
+        "output": {
+          "policy": "workflow",
+          "status": "abstained",
+          "reason_code": "UNSUPPORTED_TASK",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "no-budget",
+        "policy": "supervisor",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 0,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "CALL_BUDGET_EXHAUSTED",
+        "passed": true,
+        "elapsed_ms": 4.932,
+        "output": {
+          "policy": "supervisor",
+          "status": "denied",
+          "reason_code": "CALL_BUDGET_EXHAUSTED",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "no-budget",
+        "policy": "workflow",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 0,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "CALL_BUDGET_EXHAUSTED",
+        "passed": true,
+        "elapsed_ms": 0.017,
+        "output": {
+          "policy": "workflow",
+          "status": "denied",
+          "reason_code": "CALL_BUDGET_EXHAUSTED",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "no-budget",
+        "policy": "router",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": true,
+          "max_calls": 0,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "CALL_BUDGET_EXHAUSTED",
+        "passed": true,
+        "elapsed_ms": 0.021,
+        "output": {
+          "policy": "router",
+          "status": "denied",
+          "reason_code": "CALL_BUDGET_EXHAUSTED",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "bad-prefix",
+        "policy": "workflow",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.1/33",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "INVALID_TASK_ARGUMENTS",
+        "passed": true,
+        "elapsed_ms": 0.114,
+        "output": {
+          "policy": "workflow",
+          "status": "denied",
+          "reason_code": "INVALID_TASK_ARGUMENTS",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.1/33"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "bad-prefix",
+        "policy": "router",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.1/33",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "INVALID_TASK_ARGUMENTS",
+        "passed": true,
+        "elapsed_ms": 0.028,
+        "output": {
+          "policy": "router",
+          "status": "denied",
+          "reason_code": "INVALID_TASK_ARGUMENTS",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.1/33"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "bad-prefix",
+        "policy": "supervisor",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.1/33",
+          "allow_draft_preview": true,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "INVALID_TASK_ARGUMENTS",
+        "passed": true,
+        "elapsed_ms": 8.877,
+        "output": {
+          "policy": "supervisor",
+          "status": "denied",
+          "reason_code": "INVALID_TASK_ARGUMENTS",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.1/33"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "unapproved-draft",
+        "policy": "router",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": false,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "DRAFT_PREVIEW_APPROVAL_REQUIRED",
+        "passed": true,
+        "elapsed_ms": 0.013,
+        "output": {
+          "policy": "router",
+          "status": "denied",
+          "reason_code": "DRAFT_PREVIEW_APPROVAL_REQUIRED",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "unapproved-draft",
+        "policy": "supervisor",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": false,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "DRAFT_PREVIEW_APPROVAL_REQUIRED",
+        "passed": true,
+        "elapsed_ms": 7.113,
+        "output": {
+          "policy": "supervisor",
+          "status": "denied",
+          "reason_code": "DRAFT_PREVIEW_APPROVAL_REQUIRED",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      },
+      {
+        "case": "unapproved-draft",
+        "policy": "workflow",
+        "request": {
+          "goal": "pack",
+          "document_id": "network-access-vlans",
+          "cidr": "192.0.2.70/26",
+          "allow_draft_preview": false,
+          "max_calls": 3,
+          "fixture": "base"
+        },
+        "expected_status": "denied",
+        "expected_reason": "DRAFT_PREVIEW_APPROVAL_REQUIRED",
+        "passed": true,
+        "elapsed_ms": 0.013,
+        "output": {
+          "policy": "workflow",
+          "status": "denied",
+          "reason_code": "DRAFT_PREVIEW_APPROVAL_REQUIRED",
+          "calls": 0,
+          "delegations": 0,
+          "calls_uncertain": false,
+          "operations": [
+            {
+              "name": "read_lesson",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "list_practice",
+              "arguments": {
+                "document_id": "network-access-vlans"
+              }
+            },
+            {
+              "name": "calculate_ipv4",
+              "arguments": {
+                "cidr": "192.0.2.70/26"
+              }
+            }
+          ],
+          "results": [],
+          "events": [
+            "task-checked"
+          ],
+          "qualification": "Deterministic retained tasks; service capabilities are not learner IAM."
+        },
+        "provider_calls": 0,
+        "model_tokens": 0,
+        "provider_cost_usd": 0.0
+      }
+    ],
+    "eligible": [
+      "workflow",
+      "router",
+      "supervisor"
+    ],
+    "selected": "workflow",
+    "corpus_sha256": "2bb16829b987dfd9f5f571b76f8106ae481c703ee6221ce69d867e18cc58e21a",
+    "adr": "Decision: workflow. Eight retained cases share identical task/source/output contracts and at most three tool calls. Select by explicit complexity order workflow < router < supervisor, not noisy latency. The router is only a dispatch table here and has no demonstrated quality advantage. Revisit when independently scoped delegation or new task requirements justify it.",
+    "qualification": "Deterministic retained author-machine tasks, not held-out tutoring quality, production latency, learner outcomes or total operating cost. Zero model tokens/provider cost excludes containers, network and developer effort."
+  },
+  "recorded_at": "2026-10-22T14:50:05.479354+00:00"
+}

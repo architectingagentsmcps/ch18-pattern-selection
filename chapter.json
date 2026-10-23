@@ -1,0 +1,104 @@
+{
+  "number": 18,
+  "slug": "pattern-selection",
+  "title": "Choose a Pattern From Retained Evidence",
+  "goal": "Measure workflow, router and supervisor on identical tasks and select the simplest eligible design.",
+  "port": 8297,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "How many retained cases does each policy face?",
+      "options": [
+        "The same eight cases including adverse requests",
+        "Only its successful cases",
+        "One attractive screenshot",
+        "An unspecified count"
+      ],
+      "correct": 0,
+      "explanation": "The same eight cases including adverse requests."
+    },
+    {
+      "id": "q2",
+      "question": "What makes a policy eligible here?",
+      "options": [
+        "Its name",
+        "Passing every retained expected contract",
+        "The most containers",
+        "Only the fastest row"
+      ],
+      "correct": 1,
+      "explanation": "Passing every retained expected contract."
+    },
+    {
+      "id": "q3",
+      "question": "What resolves multiple eligible policies?",
+      "options": [
+        "Random selection",
+        "A hidden weighted score",
+        "The documented complexity order",
+        "The largest framework"
+      ],
+      "correct": 2,
+      "explanation": "The documented complexity order."
+    },
+    {
+      "id": "q4",
+      "question": "What does zero provider cost exclude?",
+      "options": [
+        "Nothing",
+        "Only model tokens",
+        "Only API calls",
+        "Infrastructure, network and developer effort"
+      ],
+      "correct": 3,
+      "explanation": "Infrastructure, network and developer effort."
+    },
+    {
+      "id": "q5",
+      "question": "Should a failed comparison row disappear?",
+      "options": [
+        "Yes",
+        "No, retain the explicit failure",
+        "Only for supervisors",
+        "Only when slow"
+      ],
+      "correct": 1,
+      "explanation": "No, retain the explicit failure."
+    },
+    {
+      "id": "q6",
+      "question": "What if every policy fails a required case?",
+      "options": [
+        "Select one anyway",
+        "Hide the adverse case",
+        "No eligible candidate",
+        "Raise its score"
+      ],
+      "correct": 2,
+      "explanation": "No eligible candidate."
+    },
+    {
+      "id": "q7",
+      "question": "Does this comparison prove tutoring outcomes?",
+      "options": [
+        "No, it is a tiny deterministic retained workload",
+        "Yes",
+        "Only with milliseconds",
+        "Only with an ADR"
+      ],
+      "correct": 0,
+      "explanation": "No, it is a tiny deterministic retained workload."
+    }
+  ],
+  "knowledge": {
+    "about": "Chapter 18: Choose a Pattern From Retained Evidence. Measure workflow, router and supervisor on identical tasks and select the simplest eligible design. Original partial v1.1 draft corpus; independent review pending. No real-device writes or production IAM claim.",
+    "concept": "Measure workflow, router and supervisor on identical tasks and select the simplest eligible design. Run the successful case, keep its failure contrast and explain the boundary.",
+    "architecture": "React -> comparison API -> fixed conditional workflow OR dispatch-table router OR actual separate supervisor/children -> same native MCP, task/source/output contracts.",
+    "patterns": "Retained equal-contract comparison; rotate policy order, record all adverse rows, then choose the simplest eligible architecture or explicitly no candidate.",
+    "formulas": "eligible(p) = all eight required rows pass. Select by workflow < router < supervisor. elapsed_ms = measured wall time; deterministic model calls/tokens/provider cost = 0. Provider cost excludes hosting and human effort; latency is descriptive, not a gate.",
+    "glossary": "Eligibility: all required retained contracts pass. ADR: decision and revisit trigger. Baseline: simpler real implementation. Holdout: not supplied by this tiny retained set.",
+    "models": "Deterministic retained task/reference policies, not autonomous reasoning or a learning-outcome model. Azure is opt-in for the shared baseline proposer only.",
+    "code": "chapter_features.py exposes this chapter's contracts. delegation.py and the separate specialist modules enforce roles/resources. team_client.py independently checks supervisor output. board.py implements durable CAS. selection.py retains equal-contract comparison rows and an explicit complexity-order ADR.",
+    "tools": "Python, FastAPI, Pydantic, HTTPX, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. LangGraph and Temporal were introduced in earlier chapters; these bounded labs need neither engine."
+  }
+}

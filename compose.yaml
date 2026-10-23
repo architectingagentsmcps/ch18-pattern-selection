@@ -1,0 +1,174 @@
+name: ccna-ch18
+# Keep this project identity stable across folder renames to reuse existing data.
+
+x-python: &python
+  image: ccna-ch18-python:0.1.0
+  pull_policy: never
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  environment: &environment
+    PGHOST: postgres
+    PGDATABASE: ccna
+    PGUSER: ccna
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    PROPOSAL_MODE: ${PROPOSAL_MODE:-deterministic}
+
+services:
+  postgres:
+    image: postgres:16.10-alpine
+    environment:
+      POSTGRES_DB: ccna
+      POSTGRES_USER: ccna
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ccna-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ccna -d ccna"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    <<: *python
+    build: .
+    command: ["python", "-m", "pilot.store"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  course-mcp:
+    <<: *python
+    command: ["python", "-m", "pilot.course_mcp"]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost',8002),timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  explanation-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.explanation_agent:app", "--host", "0.0.0.0", "--port", "8005"]
+    environment:
+      <<: *environment
+      EXPLANATION_TOKEN: ${EXPLANATION_TOKEN:?Set a separate role capability}
+    depends_on:
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8005/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  practice-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.practice_agent:app", "--host", "0.0.0.0", "--port", "8005"]
+    environment:
+      <<: *environment
+      PRACTICE_TOKEN: ${PRACTICE_TOKEN:?Set a separate role capability}
+    depends_on:
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8005/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  calculation-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.calculation_agent:app", "--host", "0.0.0.0", "--port", "8005"]
+    environment:
+      <<: *environment
+      CALCULATION_TOKEN: ${CALCULATION_TOKEN:?Set a separate role capability}
+    depends_on:
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8005/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  supervisor-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.supervisor_agent:app", "--host", "0.0.0.0", "--port", "8006"]
+    environment:
+      <<: *environment
+      EXPLANATION_TOKEN: ${EXPLANATION_TOKEN:?Set a separate role capability}
+      PRACTICE_TOKEN: ${PRACTICE_TOKEN:?Set a separate role capability}
+      CALCULATION_TOKEN: ${CALCULATION_TOKEN:?Set a separate role capability}
+    depends_on:
+      explanation-agent:
+        condition: service_healthy
+      practice-agent:
+        condition: service_healthy
+      calculation-agent:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8006/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  study-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.study_agent:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *environment
+      MCP_URL: http://course-mcp:8002/mcp
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+    depends_on:
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  api:
+    <<: *python
+    depends_on:
+      supervisor-agent:
+        condition: service_healthy
+      study-agent:
+        condition: service_healthy
+    environment:
+      <<: *environment
+      AGENT_URL: http://study-agent:8001
+      SUPERVISOR_URL: http://supervisor-agent:8006
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  ui:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${UI_PORT:-8297}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  ccna-data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${PILOT_SUBNET:-10.253.88.0/24}
